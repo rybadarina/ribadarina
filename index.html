@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Рыба Дарина — Карточка Артиста</title>
+<style>
+@import url('https://googleapis.com');
+:root{
+  --bg:#090d14;
+  --glass:rgba(15,22,32,.55);
+  --glass-border:rgba(244,197,146,.22);
+  --gold:#f4c592;
+  --sky:#9fb6c9;
+  --txt:#f6f8fa;
+  --mut:#b4c4d1;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--txt);overflow-x:hidden;line-height:1.7}
+
+.ocean-live{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-4;filter:contrast(1.08) brightness(.92) saturate(1.05);transform:scale(1.02)}
+.ocean-vignette{position:fixed;inset:0;z-index:-3;pointer-events:none;background:radial-gradient(circle at 50% 42%,rgba(12,18,28,.18) 0%,rgba(6,10,16,.72) 100%)}
+.film-grain{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.05;background-image:radial-gradient(#fff 1px,transparent 0);background-size:3px 3px}
+.sunset-dust{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.dust-speck{position:absolute;bottom:-10px;border-radius:50%;background:radial-gradient(circle,#ffe4c4,rgba(244,197,146,0));animation:floatDust linear infinite}
+@keyframes floatDust{0%{transform:translateY(0) translateX(0);opacity:0}25%{opacity:.55}80%{opacity:.35}100%{transform:translateY(-105vh) translateX(25px);opacity:0}}
+
+.scroll-line{position:fixed;top:0;left:0;height:2px;width:0%;background:linear-gradient(90deg,var(--sky),var(--gold),#fff);z-index:60;box-shadow:0 0 12px rgba(244,197,146,.6);transition:width .1s linear}
+
+.top-nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:6px;padding:5px;border-radius:99px;background:rgba(14,20,30,.68);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(244,197,146,.26);box-shadow:0 12px 32px rgba(0,0,0,.5)}
+.nav-tab{border:none;background:transparent;color:var(--mut);padding:8px 22px;border-radius:99px;font-size:.86rem;font-weight:700;cursor:pointer;transition:.35s;font-family:inherit;letter-spacing:.02em}
+.nav-tab.active{background:linear-gradient(135deg,rgba(244,197,146,.24),rgba(159,182,201,.18));color:#fff;box-shadow:inset 0 1px 1px rgba(255,235,210,.3)}
+
+.page-view{display:none;position:relative;animation:fadePg .5s ease}
+.page-view.active{display:block}
+@keyframes fadePg{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+.hero{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:95px 24px 100px}
+.hero::before{content:'';position:absolute;width:620px;height:420px;background:radial-gradient(circle,rgba(10,16,24,.48) 0%,transparent 72%);z-index:-1;pointer-events:none}
+
+.ava-water{position:relative;width:206px;height:206px;margin-bottom:26px;display:flex;align-items:center;justify-content:center}
+.ava-water::before,.ava-water::after{content:'';position:absolute;inset:-6px;border-radius:44% 56% 60% 40% / 46% 42% 58% 54%;background:linear-gradient(135deg,rgba(244,197,146,.75),rgba(130,165,195,.35) 55%,rgba(20,30,45,.25));animation:morphWater 9s ease-in-out infinite;z-index:0;box-shadow:0 14px 40px rgba(0,0,0,.55)}
+.ava-water::after{inset:-12px;opacity:.38;animation:morphWater 13s ease-in-out infinite reverse;filter:blur(4px)}
+@keyframes morphWater{0%,100%{border-radius:44% 56% 60% 40% / 46% 42% 58% 54%;transform:rotate(0deg)}33%{border-radius:58% 42% 38% 62% / 55% 60% 40% 45%;transform:rotate(120deg)}66%{border-radius:48% 52% 55% 45% / 38% 48% 52% 62%;transform:rotate(240deg)}}
+.ava-wrap{position:relative;z-index:1;width:180px;height:180px;border-radius:50%;overflow:hidden;border:2px solid rgba(255,228,196,.65);box-shadow:inset 0 0 24px rgba(0,0,0,.55)}
+.ava-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+
+.status-badge{display:inline-flex;align-items:center;gap:8px;font-size:.74rem;text-transform:uppercase;letter-spacing:.26em;color:var(--gold);margin-bottom:10px;font-weight:700;text-shadow:0 2px 12px rgba(0,0,0,.85)}
+.pulse-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold);animation:pulseDot 2.8s infinite}
+@keyframes pulseDot{0%,100%{opacity:.4;transform:scale(.9)}50%{opacity:1;transform:scale(1.3)}}
+
+h1{font-size:3.4rem;font-weight:800;letter-spacing:-.03em;line-height:1.08;margin-bottom:14px;background:linear-gradient(180deg,#ffffff 35%,#f7dec2 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 8px 24px rgba(0,0,0,.75))}
+.lead{font-size:1.08rem;color:#eaf0f5;max-width:540px;margin-bottom:28px;text-shadow:0 2px 16px rgba(0,0,0,.9)}
+
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;position:relative;z-index:2}
+.pill{position:relative;padding:12px 25px;border-radius:99px;background:rgba(15,22,32,.66);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(244,197,146,.32);color:#fff8f0;text-decoration:none;font-size:.92rem;font-weight:600;transition:.35s;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.48),inset 0 1px 1px rgba(255,235,210,.2);overflow:hidden}
+.pill::after{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,225,190,.24),transparent);transform:skewX(-25deg);transition:.6s}
+.pill:hover::after{left:150%}
+.pill:hover{background:rgba(244,197,146,.2);border-color:var(--gold);transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.55)}
+</style>
+</head>
+<body>
+<div class="scroll-line" id="scroll-line"></div>
+<video class="ocean-live" src="ocean.mp4" autoplay loop muted playsinline></video>
+<div class="ocean-vignette"></div>
+<div class="film-grain"></div>
+<div class="sunset-dust" id="dust"></div>
+<nav class="top-nav">
+  <button class="nav-tab active" id="nav-home" onclick="switchPage('home')">Главная</button>
+  <button class="nav-tab" id="nav-music" onclick="switchPage('music')">Мое творчество</button>
+</nav>
+<style>
+.water-cta{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.38rem;color:#f5dec4;margin:6px auto 10px;max-width:520px}
+.water-arrows{display:flex;justify-content:center;gap:26px;margin-bottom:18px;pointer-events:none}
+.w-arrow{width:26px;height:26px;opacity:.8;animation:dripArrow 2.4s ease-in-out infinite}
+.w-arrow:nth-child(2){animation-delay:.35s}.w-arrow:nth-child(3){animation-delay:.7s}
+@keyframes dripArrow{0%,100%{transform:translateY(0);opacity:.45}50%{transform:translateY(7px);opacity:1}}
+
+.flow{position:relative;z-index:2;padding:20px 20px 100px}
+.creative-flow{padding-top:110px;min-height:100vh}
+.wrap{position:relative;z-index:2;max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:48px}
+
+.card{position:relative;background:var(--glass);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid var(--glass-border);border-radius:30px;padding:38px;box-shadow:0 26px 65px rgba(0,0,0,.6),inset 0 1px 1px rgba(255,232,205,.18);transition:.4s;overflow:hidden}
+.card::before{content:'';position:absolute;inset:0;background:radial-gradient(520px circle at var(--mx,50%) var(--my,0%),rgba(244,197,146,.11),transparent 65%);opacity:0;transition:opacity .4s;pointer-events:none}
+.card:hover::before{opacity:1}
+.card:hover{border-color:rgba(244,197,146,.45)}
+
+.tag{font-size:.74rem;text-transform:uppercase;letter-spacing:.26em;color:var(--gold);margin-bottom:8px;font-weight:700}
+h2{font-size:1.65rem;font-weight:700;color:#fff;margin-bottom:20px;letter-spacing:-.02em}
+.txt{font-size:1.08rem;color:#d6e0e8;line-height:1.82}
+
+.quote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.42rem;line-height:1.55;padding:18px 24px;border-left:2px solid var(--gold);background:linear-gradient(90deg,rgba(244,197,146,.1),rgba(159,182,201,.03));border-radius:0 18px 18px 0;margin-bottom:14px;color:#f7f2ec}
+.quote:last-child{margin-bottom:0}
+
+.win{overflow:hidden;width:100%;-webkit-mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent)}
+.belt{display:flex;width:max-content;gap:20px;animation:sc 32s linear infinite}
+.belt.rev{animation-direction:reverse;animation-duration:36s}
+.win:hover .belt{animation-play-state:paused}
+@keyframes sc{to{transform:translateX(calc(-50% - 10px))}}
+.f-card{width:250px;flex-shrink:0;border-radius:20px;overflow:hidden;border:1px solid rgba(244,197,146,.2);background:rgba(12,18,26,.82);transition:.4s}
+.f-card:hover{transform:translateY(-5px) scale(1.02);border-color:var(--gold)}
+.f-card img{width:100%;height:310px;object-fit:cover;display:block;filter:contrast(1.05)}
+.f-cap{padding:12px;font-size:.84rem;color:var(--mut);text-align:center}
+
+.news-center{text-align:center}
+.news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;text-align:left;margin-top:24px}
+.news-item{background:rgba(12,18,26,.82);border:1px solid rgba(244,197,146,.2);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:.35s}
+.news-item:hover{transform:translateY(-4px);border-color:var(--gold)}
+.news-item img{width:100%;height:190px;object-fit:cover;background:#0c131c}
+.news-body{padding:18px;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.news-title{font-size:1.08rem;font-weight:700;color:#fff;line-height:1.4}
+.news-link{display:inline-block;color:var(--gold);text-decoration:none;font-weight:600;font-size:.9rem}
+.news-link:hover{color:#fff}
+
+.track-row{position:relative;display:flex;gap:20px;align-items:center;background:rgba(14,20,30,.72);border:1px solid rgba(244,197,146,.22);border-radius:22px;padding:18px;margin-bottom:16px;transition:.35s}
+.track-row:hover{border-color:rgba(244,197,146,.52);transform:translateY(-2px);background:rgba(18,26,38,.82)}
+.track-row.active-track{border-color:var(--gold);box-shadow:0 12px 34px rgba(0,0,0,.55),inset 0 0 22px rgba(244,197,146,.1)}
+.track-cov{width:84px;height:84px;border-radius:16px;object-fit:cover;flex-shrink:0;border:1px solid rgba(244,197,146,.32);transition:.4s}
+.track-row.active-track .track-cov{transform:scale(1.05);border-color:var(--gold);box-shadow:0 0 20px rgba(244,197,146,.3)}
+.t-meta{flex:1;width:100%}
+.t-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:1.12rem;font-weight:700;color:#fff}
+.badge-40{font-size:.72rem;padding:3px 10px;border-radius:99px;background:rgba(244,197,146,.14);color:var(--gold);border:1px solid rgba(244,197,146,.28);margin-left:8px;font-weight:600}
+.eq{display:inline-flex;align-items:flex-end;gap:3px;height:18px;opacity:.3;transition:.3s}
+.eq.on{opacity:1}.eq span{width:3px;height:6px;background:var(--gold);border-radius:2px}
+.eq.on span:nth-child(1){animation:eq .55s infinite alternate}.eq.on span:nth-child(2){animation:eq .42s infinite alternate .15s}.eq.on span:nth-child(3){animation:eq .68s infinite alternate .08s}
+@keyframes eq{to{height:18px}}
+audio{width:100%;height:38px;border-radius:10px;filter:invert(92%) sepia(12%) saturate(400%) hue-rotate(340deg);opacity:.9}
+
+.admin-panel{display:none;margin-top:24px;padding:24px;border-radius:20px;background:rgba(10,15,22,.94);border:1px dashed var(--gold);text-align:left}
+.admin-panel.open{display:block}
+.adm-input{width:100%;padding:11px 14px;margin-bottom:10px;border-radius:12px;border:1px solid rgba(244,197,146,.28);background:rgba(255,255,255,.05);color:#fff;font-family:inherit;font-size:.92rem}
+.adm-btn{padding:10px 18px;border-radius:12px;border:none;background:var(--gold);color:#120c06;font-weight:700;cursor:pointer;font-size:.9rem;margin-right:8px;margin-top:4px}
+.adm-del{background:rgba(255,100,100,.16);color:#ffb3b3;border:1px solid rgba(255,100,100,.35);padding:4px 10px;border-radius:8px;cursor:pointer;font-size:.8rem;margin-top:8px}
+footer{text-align:center;color:var(--mut);font-size:.86rem;padding-top:20px;opacity:.85}
+.lock-btn{background:none;border:none;color:var(--mut);cursor:pointer;font-size:.82rem;margin-top:8px;text-decoration:underline;opacity:.65}
+.lock-btn:hover{opacity:1;color:var(--gold)}
+@media(max-width:600px){h1{font-size:2.4rem}.card{padding:24px}.track-row{flex-direction:column;text-align:center}}
+</style>
+
+<div id="page-home" class="page-view active">
+  <header class="hero">
+    <div class="ava-water"><div class="ava-wrap"><img src="avatar.jpg" alt="Рыба Дарина"></div></div>
+    <div class="status-badge"><span class="pulse-dot"></span>Карточка Артиста</div>
+    <h1>Рыба Дарина</h1>
+    <p class="lead">Атмосферный инди-звук на стыке холодной глубины фьордов и светлых снов на воде.</p>
+    <div class="pills">
+      <button class="pill" onclick="switchPage('music')">Мое творчество (3 трека)</button>
+      <a href="#" data-social="yandex" target="_blank" class="pill">Яндекс Музыка</a>
+      <a href="#" data-social="vk" target="_blank" class="pill">VK Музыка</a>
+      <a href="#" data-social="spotify" target="_blank" class="pill">Spotify</a>
+      <a href="#" data-social="tg" target="_blank" class="pill">Telegram</a>
+    </div>
+  </header>
+
+  <div class="flow">
+    <main class="wrap">
+      <section class="card">
+        <div class="tag">О звучании</div>
+        <h2>Между штормом и тишиной</h2>
+        <p class="txt">Музыка «Рыба Дарина» — это погружение в состояние, где внешняя суета растворяется, как туман над северной водой. Искренние тексты, обволакивающая электроника и живой вокал складываются в кинематографичные истории о поиске себя, тихой светлой грусти и внутренней свободе.</p>
+      </section>
+
+      <section class="card">
+        <div class="tag">Строки из песен</div>
+        <h2>Фразы и мысли</h2>
+        <div class="quote">«Захотелось поиграть мне в прятки — позабудешь все цветные фильмы, забудешь ты про всю тревогу».</div>
+        <div class="quote">«Иногда нужно уйти на самую глубину, чтобы услышать собственный голос».</div>
+      </section>
+
+      <section class="card">
+        <div class="tag">Визуальный ряд • Часть I</div>
+        <h2>Шторм и глубина</h2>
+        <div class="win"><div class="belt">
+          <div class="f-card"><img src="storm1.jpg"><div class="f-cap">В свете синих лучей</div></div>
+          <div class="f-card"><img src="storm2.jpg"><div class="f-cap">Живой звук на сцене</div></div>
+          <div class="f-card"><img src="storm3.jpg"><div class="f-cap">Луч сквозь глубину</div></div>
+          <div class="f-card"><img src="storm4.jpg"><div class="f-cap">Капли и тени</div></div>
+          <div class="f-card"><img src="storm1.jpg"><div class="f-cap">В свете синих лучей</div></div>
+          <div class="f-card"><img src="storm2.jpg"><div class="f-cap">Живой звук на сцене</div></div>
+          <div class="f-card"><img src="storm3.jpg"><div class="f-cap">Луч сквозь глубину</div></div>
+          <div class="f-card"><img src="storm4.jpg"><div class="f-cap">Капли и тени</div></div>
+        </div></div>
+      </section>
+
+      <section class="card">
+        <div class="tag">Визуальный ряд • Часть II</div>
+        <h2>Во сне и светлых бликах</h2>
+        <div class="win"><div class="belt rev">
+          <div class="f-card"><img src="dream1.jpg"><div class="f-cap">Невесомость</div></div>
+          <div class="f-card"><img src="dream2.jpg"><div class="f-cap">Дыхание под водой</div></div>
+          <div class="f-card"><img src="dream3.jpg"><div class="f-cap">Вечерняя гладь</div></div>
+          <div class="f-card"><img src="dream4.jpg"><div class="f-cap">Свет перед сном</div></div>
+          <div class="f-card"><img src="dream1.jpg"><div class="f-cap">Невесомость</div></div>
+          <div class="f-card"><img src="dream2.jpg"><div class="f-cap">Дыхание под водой</div></div>
+          <div class="f-card"><img src="dream3.jpg"><div class="f-cap">Вечерняя гладь</div></div>
+          <div class="f-card"><img src="dream4.jpg"><div class="f-cap">Свет перед сном</div></div>
+        </div></div>
+      </section>
+      <section class="card news-center" id="news-section">
+        <div class="tag">Актуальное</div>
+        <h2>Новости</h2>
+        <div class="news-grid" id="news-list"></div>
+        <div class="admin-panel" id="admin-panel">
+          <h3 style="margin-bottom:12px;color:#fff">🔐 Добавление новости (режим автора)</h3>
+          <input type="text" id="n-title" class="adm-input" placeholder="Заголовок новости (например: Премьера трека Аляска)">
+          <input type="text" id="n-img" class="adm-input" placeholder="Имя файла картинки в папке (например: news1.png) или ссылка">
+          <input type="text" id="n-link" class="adm-input" placeholder="Ссылка на пост или релиз (например: https://t.me...)">
+          <button class="adm-btn" onclick="addNews()">Опубликовать новость</button>
+          <button class="adm-btn" style="background:rgba(255,255,255,.14);color:#fff" onclick="logoutAdmin()">Выйти</button>
+        </div>
+      </section>
+      <footer>
+        <div>© Рыба Дарина • Карточка Артиста</div>
+        <button class="lock-btn" onclick="openAdmin()">🔐 Панель доступа</button>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<div id="page-music" class="page-view">
+  <div class="flow creative-flow">
+    <main class="wrap">
+      <section class="card" style="text-align:center">
+        <div class="tag">Дискография и превью</div>
+        <h1>Мое творчество</h1>
+        <p class="lead" style="margin:0 auto 14px">Ознакомительные фрагменты композиций по 40 секунд.</p>
+        <p class="water-cta">«Погрузиться в звучание целиком и открыть остальные треки можно в одном течении на всех площадках»</p>
+        <div class="water-arrows">
+          <svg class="w-arrow" viewBox="0 0 24 24" fill="none"><path d="M12 3C12 3 6 10.2 6 14.5C6 17.8 8.7 20.5 12 20.5C15.3 20.5 18 17.8 18 14.5C18 10.2 12 3 12 3Z" fill="rgba(244,197,146,0.2)" stroke="#f4c592" stroke-width="1.5"/><path d="M9 13.5L12 16.5L15 13.5" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="w-arrow" viewBox="0 0 24 24" fill="none"><path d="M12 3C12 3 6 10.2 6 14.5C6 17.8 8.7 20.5 12 20.5C15.3 20.5 18 17.8 18 14.5C18 10.2 12 3 12 3Z" fill="rgba(244,197,146,0.2)" stroke="#f4c592" stroke-width="1.5"/><path d="M9 13.5L12 16.5L15 13.5" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="w-arrow" viewBox="0 0 24 24" fill="none"><path d="M12 3C12 3 6 10.2 6 14.5C6 17.8 8.7 20.5 12 20.5C15.3 20.5 18 17.8 18 14.5C18 10.2 12 3 12 3Z" fill="rgba(244,197,146,0.2)" stroke="#f4c592" stroke-width="1.5"/><path d="M9 13.5L12 16.5L15 13.5" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="pills">
+          <a href="#" data-social="yandex" target="_blank" class="pill">Яндекс Музыка</a>
+          <a href="#" data-social="vk" target="_blank" class="pill">VK Музыка</a>
+          <a href="#" data-social="spotify" target="_blank" class="pill">Spotify</a>
+          <a href="#" data-social="tg" target="_blank" class="pill">Telegram</a>
+        </div>
+      </section>
+      <section class="card">
+        <h2>Превью треков (40 сек)</h2>
+        <div class="track-row" id="row1">
+          <img src="cover_alaska.jpg" class="track-cov" alt="Аляска">
+          <div class="t-meta">
+            <div class="t-head"><span>1. Аляска <span class="badge-40">0:40 превью</span></span><div class="eq" id="eq1"><span></span><span></span><span></span></div></div>
+            <audio controls src="track1.mp3" data-eq="eq1" data-row="row1"></audio>
+          </div>
+        </div>
+        <div class="track-row" id="row2">
+          <img src="cover_palcy.jpg" class="track-cov" alt="Пальцы рук">
+          <div class="t-meta">
+            <div class="t-head"><span>2. Пальцы рук <span class="badge-40">0:40 превью</span></span><div class="eq" id="eq2"><span></span><span></span><span></span></div></div>
+            <audio controls src="track2.mp3" data-eq="eq2" data-row="row2"></audio>
+          </div>
+        </div>
+        <div class="track-row" id="row3">
+          <img src="cover_luna.jpg" class="track-cov" alt="Кровавая луна">
+          <div class="t-meta">
+            <div class="t-head"><span>3. Кровавая луна <span class="badge-40">0:40 превью</span></span><div class="eq" id="eq3"><span></span><span></span><span></span></div></div>
+            <audio controls src="track3.mp3" data-eq="eq3" data-row="row3"></audio>
+          </div>
+        </div>
+      </section>
+      <footer>
+        <div>© Рыба Дарина • Карточка Артиста</div>
+        <button class="pill" style="margin-top:14px" onclick="switchPage('home')">← Вернуться на главную</button>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<script>
+const LINKS={
+  yandex:'https://'+'music.yandex.ru/artist/9538331?utm_source=web&utm_medium=copy_link',
+  vk:'https://'+'m.vk.ru/ribadarina',
+  spotify:'https://'+'https://spotify.com',
+  tg:'https://'+'t.me/ribadar'
+};
+document.querySelectorAll('[data-social]').forEach(el=>{
+  const key=el.getAttribute('data-social');
+  if(LINKS[key])el.href=LINKS[key];
+});
+
+function switchPage(page){
+  document.querySelectorAll('.page-view').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.getElementById('nav-'+page).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+const dustBox=document.getElementById('dust');
+for(let i=0;i<18;i++){
+  const s=document.createElement('div');
+  s.className='dust-speck';
+  const sz=Math.random()*3+1.5;
+  s.style.width=sz+'px';s.style.height=sz+'px';
+  s.style.left=Math.random()*100+'vw';
+  s.style.animationDuration=(Math.random()*14+10)+'s';
+  s.style.animationDelay=(Math.random()*10)+'s';
+  dustBox.appendChild(s);
+}
+
+window.addEventListener('scroll',()=>{
+  const max=document.documentElement.scrollHeight-window.innerHeight;
+  const pct=max>0?(window.scrollY/max)*100:0;
+  document.getElementById('scroll-line').style.width=pct+'%';
+});
+
+document.querySelectorAll('.card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    card.style.setProperty('--mx',(e.clientX-r.left)+'px');
+    card.style.setProperty('--my',(e.clientY-r.top)+'px');
+  });
+});
+
+document.querySelectorAll('audio').forEach(audio=>{
+  const eqId=audio.getAttribute('data-eq');
+  const rowId=audio.getAttribute('data-row');
+  audio.addEventListener('play',()=>{
+    document.querySelectorAll('audio').forEach(o=>{if(o!==audio)o.pause()});
+    if(eqId)document.getElementById(eqId).classList.add('on');
+    if(rowId)document.getElementById(rowId).classList.add('active-track');
+  });
+  const stopUI=()=>{
+    if(eqId)document.getElementById(eqId).classList.remove('on');
+    if(rowId)document.getElementById(rowId).classList.remove('active-track');
+  };
+  audio.addEventListener('pause',stopUI);
+  audio.addEventListener('ended',stopUI);
+  audio.addEventListener('timeupdate',()=>{if(audio.currentTime>=40){audio.pause();audio.currentTime=0}});
+});
+
+const ADMIN_PASS='darina2026';let isAdmin=false;
+const defaultNews=[{title:'Релиз сингла «Аляска» уже доступен на всех площадках',img:'cover_alaska.jpg',link:LINKS.yandex}];
+function getNews(){const s=localStorage.getItem('rd_news');return s?JSON.parse(s):defaultNews}
+function renderNews(){
+  const list=document.getElementById('news-list');list.innerHTML='';
+  getNews().forEach((item,idx)=>{
+    const card=document.createElement('div');card.className='news-item';
+    const img=document.createElement('img');img.src=item.img;img.alt=item.title;img.onerror=function(){this.src='avatar.jpg'};
+    const body=document.createElement('div');body.className='news-body';
+    const title=document.createElement('div');title.className='news-title';title.textContent=item.title;
+    const actions=document.createElement('div');
+    const link=document.createElement('a');link.className='news-link';link.href=item.link;link.target='_blank';link.textContent='Подробнее →';
+    actions.appendChild(link);
+    if(isAdmin){
+      const del=document.createElement('button');del.className='adm-del';del.textContent='Удалить';del.onclick=()=>delNews(idx);
+      actions.appendChild(document.createElement('br'));actions.appendChild(del);
+    }
+    body.appendChild(title);body.appendChild(actions);card.appendChild(img);card.appendChild(body);list.appendChild(card);
+  });
+}
+function openAdmin(){
+  const pass=prompt('Введите пароль администратора:');
+  if(pass===ADMIN_PASS){isAdmin=true;document.getElementById('admin-panel').classList.add('open');renderNews()}
+  else if(pass!==null)alert('Неверный пароль');
+}
+function logoutAdmin(){isAdmin=false;document.getElementById('admin-panel').classList.remove('open');renderNews()}
+function addNews(){
+  const title=document.getElementById('n-title').value.trim();
+  const img=document.getElementById('n-img').value.trim()||'avatar.jpg';
+  const link=document.getElementById('n-link').value.trim()||'#';
+  if(!title)return alert('Введите заголовок новости');
+  const items=getNews();items.unshift({title,img,link});
+  localStorage.setItem('rd_news',JSON.stringify(items));
+  document.getElementById('n-title').value='';document.getElementById('n-img').value='';document.getElementById('n-link').value='';
+  renderNews();
+}
+function delNews(idx){const items=getNews();items.splice(idx,1);localStorage.setItem('rd_news',JSON.stringify(items));renderNews()}
+renderNews();
+</script>
+</body>
+</html>
